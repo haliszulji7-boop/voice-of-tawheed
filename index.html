@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="bs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice of Tawheed | صوت التوحيد — Poziv u Tevhid i Sunnet</title>
+
+  <!-- Google Fonts: Amiri (klasični arapski), Cormorant Garamond (serif naslovi), Inter (čitljiv tekst) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#FCFBF8',
+              100: '#F7F4ED',
+              200: '#EFE9DC',
+              300: '#E2D8C3',
+            },
+            espresso: {
+              700: '#3D3226',
+              800: '#2A221A',
+              900: '#1D1712',
+              950: '#130F0B',
+            },
+            tawheedGold: {
+              400: '#D4B06A',
+              500: '#B89146',
+              600: '#9A7430',
+              700: '#7D5C22',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+    .highlight-mark {
+      background: linear-gradient(120deg, rgba(212, 176, 106, 0.28) 0%, rgba(212, 176, 106, 0.38) 100%);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+    }
+    .dark .highlight-mark {
+      background: linear-gradient(120deg, rgba(212, 176, 106, 0.2) 0%, rgba(212, 176, 106, 0.3) 100%);
+    }
+    .islamic-pattern {
+      background-image: radial-gradient(circle at 2px 2px, rgba(212, 176, 106, 0.16) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-parchment-100 text-espresso-900 dark:bg-espresso-950 dark:text-parchment-100 antialiased selection:bg-tawheedGold-500/30">
+
+  <!-- Toast obavijest -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-espresso-900 dark:bg-parchment-100 text-parchment-50 dark:text-espresso-950 px-5 py-3.5 rounded-2xl shadow-2xl border border-tawheedGold-500/40 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-tawheedGold-400"></span>
+      <span id="toast-message">Poruka</span>
+    </div>
+  </div>
+
+  <!-- HEADER & NAVIGACIJA -->
+  <header class="sticky top-0 z-40 bg-parchment-50/90 dark:bg-espresso-900/90 backdrop-blur-md border-b border-parchment-300/80 dark:border-espresso-700/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
+        <!-- Logo u lijevom uglu -->
+        <a href="#pocetna" class="flex items-center gap-3.5 group">
+          <img
+            src="logo.jpeg"
+            onerror="this.style.display='none'; document.getElementById('fallback-logo').classList.remove('hidden');"
+            alt="Voice of Tawheed Logo"
+            class="w-11 h-12 rounded-2xl object-cover border border-tawheedGold-500/40 shadow-sm"
+          />
+          <div id="fallback-logo" class="hidden w-11 h-12 items-center justify-center rounded-2xl bg-parchment-200/80 dark:bg-espresso-800 border border-tawheedGold-500/30">
+            <span class="font-arabic text-base font-bold text-tawheedGold-600">التوحيد</span>
+          </div>
+          <div>
+            <div class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-espresso-900 dark:text-parchment-50 leading-none">
+              VOICE OF TAWHEED
+            </div>
+            <div class="font-arabic text-base text-tawheedGold-600 dark:text-tawheedGold-400 leading-tight mt-0.5">
+              صَوْتُ التَّوْحِيدِ
+            </div>
+          </div>
+        </a>
+
+        <!-- Desna strana: Pretraga, Jezici, Tema -->
+        <div class="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Pretraži predaje, knjige..."
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-parchment-100 dark:bg-espresso-800 border border-parchment-300 dark:border-espresso-700 focus:outline-none focus:border-tawheedGold-500 transition placeholder:text-espresso-700/50 dark:placeholder:text-parchment-300/40"
+            />
+            <svg class="w-4 h-4 text-tawheedGold-600 dark:text-tawheedGold-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </div>
+
+          <div class="flex items-center bg-parchment-200/80 dark:bg-espresso-800 p-1 rounded-xl border border-parchment-300 dark:border-espresso-700 text-xs font-semibold">
+            <button onclick="setLanguage('bs')" id="lang-bs" class="lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer">BS</button>
+            <button onclick="setLanguage('sq')" id="lang-sq" class="lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer">SQ</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1.5 rounded-lg transition cursor-pointer">EN</button>
+          </div>
+
+          <button
+            onclick="toggleDarkMode()"
+            aria-label="Promijeni temu"
+            class="p-2.5 rounded-xl bg-parchment-200/80 dark:bg-espresso-800 border border-parchment-300 dark:border-espresso-700 hover:border-tawheedGold-500 transition cursor-pointer"
+          >
+            <svg id="icon-moon" class="w-4 h-4 text-espresso-800 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg id="icon-sun" class="w-4 h-4 text-tawheedGold-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigacioni linkovi -->
+      <nav class="flex items-center gap-1 sm:gap-6 overflow-x-auto py-2.5 border-t border-parchment-200 dark:border-espresso-800 text-xs sm:text-sm font-medium whitespace-nowrap">
+        <a href="#pocetna" class="px-2.5 py-1.5 rounded-lg hover:text-tawheedGold-600 dark:hover:text-tawheedGold-400 transition">Početna</a>
+        <a href="#tevhid-akida" class="px-2.5 py-1.5 rounded-lg hover:text-tawheedGold-600 dark:hover:text-tawheedGold-400 transition">Tevhid i Akida</a>
+        <a href="#selefu-salih" class="px-2.5 py-1.5 rounded-lg hover:text-tawheedGold-600 dark:hover:text-tawheedGold-400 transition">Ko su selefu-salih?</a>
+        <a href="#predaje" class="px-2.5 py-1.5 rounded-lg hover:text-tawheedGold-600 dark:hover:text-tawheedGold-400 transition">Hadisi i Predaje</a>
+        <a href="#knjige" class="px-2.5 py-1.5 rounded-lg hover:text-tawheedGold-600 dark:hover:text-tawheedGold-400 transition">Knjige Selefa</a>
+        <a href="#pitanja" class="px-2.5 py-1.5 rounded-lg hover:text-tawheedGold-600 dark:hover:text-tawheedGold-400 transition">Pitanja i Odgovori</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANER SA JASNIJOM KABOM U POZADINI -->
+  <section id="pocetna" class="relative overflow-hidden bg-espresso-950 text-parchment-50">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1800&q=85"
+        onerror="this.style.display='none'"
+        alt="Kaba u Mekki"
+        class="w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso-950/90 via-espresso-900/70 to-espresso-950/45"></div>
+      <div class="absolute inset-0 islamic-pattern opacity-40"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-tawheedGold-500/20 border border-tawheedGold-400/40 text-tawheedGold-400 text-xs font-medium mb-6">
+          <span class="font-arabic text-base">الدَّعْوَةُ إِلَى التَّوْحِيدِ وَالسُّنَّةِ</span>
+          <span>•</span>
+          <span>Poziv u tevhid i sunnet</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-parchment-50 leading-tight">
+          POZIV U TEVHID I SUNNET
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-parchment-200/95 leading-relaxed font-light">
+          Provjerena baza predaja selefa, vjerodostojnih hadisa, klasičnih djela akide i jasnih odgovora — uz navođenje tačnih izvora, tomova i stranica.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#predaje" class="px-6 py-3 rounded-xl bg-tawheedGold-500 hover:bg-tawheedGold-400 text-espresso-950 font-semibold text-sm transition shadow-lg shadow-espresso-950/40">
+            Pretraži predaje
+          </a>
+          <a href="#knjige" class="px-6 py-3 rounded-xl bg-parchment-50/10 hover:bg-parchment-50/20 text-parchment-50 border border-parchment-200/25 font-medium text-sm transition">
+            Knjige Selefa
+          </a>
+          <a href="#postavi-pitanje" class="px-5 py-3 rounded-xl text-tawheedGold-400 hover:text-tawheedGold-300 font-medium text-sm transition">
+            Postavi pitanje →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLAVNI SADRŽAJ -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- ISTAKNUTA PREDAJA DANA -->
+    <section aria-labelledby="featured-heading">
+      <div class="bg-parchment-50 dark:bg-espresso-900 rounded-3xl border border-parchment-300 dark:border-espresso-700/80 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-8 p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tawheedGold-500/15 text-tawheedGold-700 dark:text-tawheedGold-400 text-xs font-semibold uppercase tracking-wider">
+                  ★ Predaja dana • Metodologija Selefa
+                </span>
+                <span class="text-xs text-espresso-700/70 dark:text-parchment-300/70 font-medium">
+                  Imam el-Ādžurri <span class="font-arabic">رحمه الله</span> (u. 360. h.g.)
+                </span>
+              </div>
+
+              <p class="arabic-text text-xl sm:text-2xl text-espresso-900 dark:text-parchment-50 text-right mb-6 leading-loose">
+                «هَذَا مِنَ السُّنَّةِ الَّتِي يَجِبُ عَلَى الْمُسْلِمِينَ الْإِيمَانُ بِهَا وَلَا يُسْأَلُ عَنْ كَيْفِيَّتِهَا وَلَا لِمَ، بَلْ تُسَلَّمُ وَيُؤْمَنُ بِهَا تَصْدِيقًا وَلَا يُفَكَّرُ فِيهَا كَمَا تَقَدَّمَ الْقَوْلُ عَنْ أَئِمَّةِ هَذِهِ الْأُمَّةِ»
+              </p>
+
+              <blockquote class="font-serif text-xl sm:text-2xl text-espresso-900 dark:text-parchment-100 leading-relaxed">
+                „Ovo je od sunneta, koje je obavezno muslimanima vjerovati i ne pitati o kakvoći i zašto, već to prihvatiti, vjerovati u to iskreno i ne razmišljati o tome, kao što je prethodio govor od imama ovog ummeta.“
+              </blockquote>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-parchment-200 dark:border-espresso-800 flex flex-wrap items-center justify-between gap-4">
+              <div class="text-xs sm:text-sm font-medium text-tawheedGold-700 dark:text-tawheedGold-400">
+                ◆ Muhammed b. el-Husejn el-Ādžurri, <span class="italic">Eš-Šeri’a</span>, 3/1152, br. 725.
+              </div>
+              <button onclick="copyText('Ovo je od sunneta, koje je obavezno muslimanima vjerovati i ne pitati o kakvoći i zašto — Imam el-Ādžurri (Eš-Šeri’a, 3/1152)')" class="px-4 py-2 rounded-xl bg-parchment-200/80 dark:bg-espresso-800 hover:bg-tawheedGold-500/20 text-xs font-semibold transition cursor-pointer">
+                Kopiraj citat
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-parchment-200/60 dark:bg-espresso-800/60 p-6 sm:p-8 flex flex-col items-center justify-center border-t lg:border-t-0 lg:border-l border-parchment-300 dark:border-espresso-700/70">
+            <div class="w-44 h-60 rounded-2xl bg-gradient-to-br from-[#4A1216] via-[#2C090C] to-[#1A0507] p-3.5 shadow-2xl border-2 border-tawheedGold-500/70 flex flex-col justify-between text-center">
+              <div class="border border-tawheedGold-400/50 rounded-xl h-full p-3 flex flex-col justify-between">
+                <div class="text-[10px] tracking-widest text-tawheedGold-400 uppercase">كتاب</div>
+                <div>
+                  <div class="font-arabic text-2xl font-bold text-tawheedGold-400 leading-snug">الشَّرِيعَةُ</div>
+                  <div class="w-12 h-px bg-tawheedGold-400/50 mx-auto my-2"></div>
+                  <div class="font-arabic text-xs text-parchment-200">لِلْإِمَامِ أَبِي بَكْرٍ الْآجُرِّيِّ</div>
+                </div>
+                <div class="text-[10px] text-tawheedGold-400/80">ت ٣٦٠ هـ</div>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-center text-espresso-700 dark:text-parchment-300 max-w-xs">
+              Klasično djelo o očuvanju akide i slijeđenju puta prvih generacija.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMELJI POZIVA: TEVHID I AKIDA -->
+    <section id="tevhid-akida" class="space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-tawheedGold-600 dark:text-tawheedGold-400">Osnove vjere</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Tevhid, Sunnet i Metodologija Selefa</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-parchment-50 dark:bg-espresso-900 p-6 sm:p-7 rounded-3xl border border-parchment-300 dark:border-espresso-700/80">
+          <div class="w-10 h-10 rounded-2xl bg-tawheedGold-500/15 text-tawheedGold-700 dark:text-tawheedGold-400 flex items-center justify-center font-arabic text-xl font-bold mb-4">١</div>
+          <h3 class="font-serif text-2xl font-bold mb-2">Čisti Tevhid (La ilahe illallah)</h3>
+          <p class="text-sm text-espresso-700 dark:text-parchment-300/85 leading-relaxed">
+            Iskreno obožavanje Jedinog Allaha <span class="font-arabic">ﷻ</span> bez pripisivanja druga i odricanje od svega što se obožava mimo Njega.
+          </p>
+        </div>
+
+        <div class="bg-parchment-50 dark:bg-espresso-900 p-6 sm:p-7 rounded-3xl border border-parchment-300 dark:border-espresso-700/80">
+          <div class="w-10 h-10 rounded-2xl bg-tawheedGold-500/15 text-tawheedGold-700 dark:text-tawheedGold-400 flex items-center justify-center font-arabic text-xl font-bold mb-4">٢</div>
+          <h3 class="font-serif text-2xl font-bold mb-2">Slijeđenje Vjerodostojnog Sunneta</h3>
+          <p class="text-sm text-espresso-700 dark:text-parchment-300/85 leading-relaxed">
+            Prihvatanje onoga što je potvrđeno od Poslanika <span class="font-arabic">ﷺ</span> onako kako su to razumjeli ashabi i tabini, bez novotarija.
+          </p>
+        </div>
+
+        <div class="bg-parchment-50 dark:bg-espresso-900 p-6 sm:p-7 rounded-3xl border border-parchment-300 dark:border-espresso-700/80">
+          <div class="w-10 h-10 rounded-2xl bg-tawheedGold-500/15 text-tawheedGold-700 dark:text-tawheedGold-400 flex items-center justify-center font-arabic text-xl font-bold mb-4">٣</div>
+          <h3 class="font-serif text-2xl font-bold mb-2">Pozivanje na dobro sa znanjem</h3>
+          <p class="text-sm text-espresso-700 dark:text-parchment-300/85 leading-relaxed">
+            Naređivanje dobra i odvraćanje od zla mudrošću, lijepim savjetom i jasnim dokazom iz Kur'ana i Sunneta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUBRIKA: KO SU SELEFU-SALIH? -->
+    <section id="selefu-salih" class="space-y-6">
+      <div class="bg-parchment-50 dark:bg-espresso-900 rounded-3xl border border-parchment-300 dark:border-espresso-700/80 shadow-sm p-6 sm:p-10 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-parchment-200 dark:border-espresso-800 pb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-tawheedGold-600 dark:text-tawheedGold-400">Metodologija prvih generacija</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Ko su selefu-salih?</h2>
+          </div>
+          <span class="font-arabic text-2xl sm:text-3xl text-tawheedGold-600 dark:text-tawheedGold-400">مَنْ هُمُ السَّلَفُ الصَّالِحُ؟</span>
+        </div>
+
+        <p class="text-sm sm:text-base text-espresso-800 dark:text-parchment-200 leading-relaxed">
+          <strong>Selefu-salih</strong> (ispravni prethodnici) su prve tri najbolje generacije ovog ummeta koje je Allah <span class="font-arabic text-lg">ﷻ</span> pohvalio u Svojoj Knjizi i Poslanik <span class="font-arabic text-lg">ﷺ</span> potvrdio u Svojem Sunnetu, kao i svi oni koji su ih slijedili u dobru do Sudnjeg dana.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-parchment-100 dark:bg-espresso-800/70 border border-parchment-300 dark:border-espresso-700">
+            <div class="text-xs font-semibold uppercase tracking-wider text-tawheedGold-700 dark:text-tawheedGold-400 mb-2">Kur'anski dokaz</div>
+            <p class="text-sm leading-relaxed italic">
+              Allah <span class="font-arabic text-base">ﷻ</span> kaže: „Allah je zadovoljan prvim muslimanima, muhadžirima i ensarijama, i svima onima koji ih slijede dobra djela čineći, a i oni su zadovoljni Njime; za njih je On pripremio džennetske bašte kroz koje će rijeke teći, i oni će vječno i zauvijek u njima boraviti. To je veliki uspjeh.“
+            </p>
+            <div class="mt-2 text-xs font-medium text-tawheedGold-700 dark:text-tawheedGold-400">(Et-Tevbe, 100)</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-parchment-100 dark:bg-espresso-800/70 border border-parchment-300 dark:border-espresso-700">
+            <div class="text-xs font-semibold uppercase tracking-wider text-tawheedGold-700 dark:text-tawheedGold-400 mb-2">Hadiski dokaz</div>
+            <p class="text-sm leading-relaxed italic">
+              Poslanik <span class="font-arabic text-base">ﷺ</span> je rekao: „Najbolji ljudi su moja generacija, zatim oni koji dolaze poslije njih, zatim oni koji dolaze poslije njih.“
+            </p>
+            <div class="mt-2 text-xs font-medium text-tawheedGold-700 dark:text-tawheedGold-400">(Buharija i Muslim)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-parchment-200/50 dark:bg-espresso-800/50 border border-parchment-300/70 dark:border-espresso-700">
+            <div class="font-arabic text-xl text-tawheedGold-600 dark:text-tawheedGold-400 mb-1">الصَّحَابَةُ</div>
+            <h3 class="font-serif text-xl font-bold">1. Ashabi</h3>
+            <p class="text-xs text-espresso-700 dark:text-parchment-300 mt-1 leading-relaxed">
+              Oni koji su sreli Poslanika <span class="font-arabic">ﷺ</span>, povjerovali u njega i preselili u islamu (Ebu Bekr, Omer, Osman, Alija i ostali ashabi, <span class="font-arabic">رضي الله عنهم</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment-200/50 dark:bg-espresso-800/50 border border-parchment-300/70 dark:border-espresso-700">
+            <div class="font-arabic text-xl text-tawheedGold-600 dark:text-tawheedGold-400 mb-1">التَّابِعُونَ</div>
+            <h3 class="font-serif text-xl font-bold">2. Tabi'ini</h3>
+            <p class="text-xs text-espresso-700 dark:text-parchment-300 mt-1 leading-relaxed">
+              Učenici ashaba koji su od njih preuzeli znanje i sunnet (poput Seida ibn el-Musejjiba i Hasana el-Basrija, <span class="font-arabic">رحمهم الله</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment-200/50 dark:bg-espresso-800/50 border border-parchment-300/70 dark:border-espresso-700">
+            <div class="font-arabic text-xl text-tawheedGold-600 dark:text-tawheedGold-400 mb-1">تَابِعُو التَّابِعِينَ</div>
+            <h3 class="font-serif text-xl font-bold">3. Tabi'-tabi'ini</h3>
+            <p class="text-xs text-espresso-700 dark:text-parchment-300 mt-1 leading-relaxed">
+              Treća odabrana generacija, među kojima su veliki imami ehli-sunneta (Malik, Šafija, Ahmed ibn Hanbel i drugi, <span class="font-arabic">رحمهم الله</span>).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment-200/50 dark:bg-espresso-800/50 border border-parchment-300/70 dark:border-espresso-700">
+            <div class="font-arabic text-xl text-tawheedGold-600 dark:text-tawheedGold-400 mb-1">بِإِحْسَانٍ</div>
+            <h3 class="font-serif text-xl font-bold">4. Sljedbenici u dobru</h3>
+            <p class="text-xs text-espresso-700 dark:text-parchment-300 mt-1 leading-relaxed">
+              Svaki musliman poslije njih koji razumije Kur'an i Sunnet onako kako su ih razumjele prve tri generacije, bez novotarija.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HADISI I PREDAJE -->
+    <section id="predaje" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-tawheedGold-600 dark:text-tawheedGold-400">Provjereni izvori</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Hadisi i Predaje Selefa</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterNarrations('all')" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-espresso-900 text-parchment-50 dark:bg-tawheedGold-500 dark:text-espresso-950 transition cursor-pointer">Sve</button>
+          <button onclick="filterNarrations('tevhid')" data-cat="tevhid" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-parchment-200 dark:bg-espresso-800 hover:bg-tawheedGold-500/20 transition cursor-pointer">Tevhid</button>
+          <button onclick="filterNarrations('sunnet')" data-cat="sunnet" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-parchment-200 dark:bg-espresso-800 hover:bg-tawheedGold-500/20 transition cursor-pointer">Sunnet</button>
+          <button onclick="filterNarrations('iman')" data-cat="iman" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-parchment-200 dark:bg-espresso-800 hover:bg-tawheedGold-500/20 transition cursor-pointer">Iman i Djela</button>
+        </div>
+      </div>
+
+      <div id="narrations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- KNJIGE SELEFA -->
+    <section id="knjige" class="space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-tawheedGold-600 dark:text-tawheedGold-400">Klasična biblioteka</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Preporučene Knjige Selefa</h2>
+        <p class="text-sm text-espresso-700/80 dark:text-parchment-300/80 mt-1 max-w-2xl">
+          Temeljna djela ehli-sunneta i selefu-saliha sa podacima o autorima, godinama po hidžri i kratkim opisom.
+        </p>
+      </div>
+
+      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- PITANJA I ODGOVORI -->
+    <section id="pitanja" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-tawheedGold-600 dark:text-tawheedGold-400">Pojašnjenja</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Pitanja i Odgovori</h2>
+        </div>
+        <div id="qa-list" class="space-y-3.5"></div>
+      </div>
+
+      <div id="postavi-pitanje" class="lg:col-span-5 bg-parchment-50 dark:bg-espresso-900 p-6 sm:p-8 rounded-3xl border border-parchment-300 dark:border-espresso-700/80 shadow-sm">
+        <span class="font-arabic text-lg text-tawheedGold-600 dark:text-tawheedGold-400">فَاسْأَلُوا أَهْلَ الذِّكْرِ</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Postavi pitanje</h3>
+        <form onsubmit="handleQuestionSubmit(event)" class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Ime ili nadimak (opciono)</label>
+            <input type="text" id="q-name" placeholder="Npr. Abdullah" class="w-full px-4 py-2.5 text-sm rounded-xl bg-parchment-100 dark:bg-espresso-800 border border-parchment-300 dark:border-espresso-700 focus:outline-none focus:border-tawheedGold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Oblast</label>
+            <select id="q-topic" class="w-full px-4 py-2.5 text-sm rounded-xl bg-parchment-100 dark:bg-espresso-800 border border-parchment-300 dark:border-espresso-700 focus:outline-none focus:border-tawheedGold-500">
+              <option value="Tevhid i Akida">Tevhid i Akida</option>
+              <option value="Sunnet i Metodologija Selefa">Sunnet i Metodologija Selefa</option>
+              <option value="Provjera predaje / hadisa">Provjera predaje / hadisa</option>
+              <option value="Ostalo">Ostalo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Tvoje pitanje *</label>
+            <textarea id="q-text" rows="4" required placeholder="Napiši jasno svoje pitanje..." class="w-full px-4 py-2.5 text-sm rounded-xl bg-parchment-100 dark:bg-espresso-800 border border-parchment-300 dark:border-espresso-700 focus:outline-none focus:border-tawheedGold-500"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-espresso-900 dark:bg-tawheedGold-500 text-parchment-50 dark:text-espresso-950 font-semibold text-sm hover:opacity-95 transition cursor-pointer">
+            Pošalji pitanje
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 bg-espresso-950 text-parchment-200 border-t border-espresso-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-parchment-300/75">
+      <span>© 2026 Voice of Tawheed (صوت التوحيد) — Poziv u tevhid i sunnet.</span>
+      <span>@voiceoftawheed</span>
+    </div>
+  </footer>
+
+  <script>
+    let currentCategory = 'all';
+
+    const narrations = [
+      {
+        cat: 'iman',
+        tag: 'Iman i Iskrenost',
+        arabic: '«مَنْ عَرَفَهُ النَّاسُ بِالدِّينِ، فَلْيَحْذَرْ أَنْ يَكُونَ مُرَائِيًا»',
+        translation: 'Koga ljudi poznaju po vjeri, neka se čuva da ne postane licemjer (mu'raji).',
+        source: 'Fudajl ibn Ijad رحمه الله — Huljetul-evlija’ (8/95)'
+      },
+      {
+        cat: 'tevhid',
+        tag: 'Tevhid',
+        arabic: '«مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ»',
+        translation: 'Ko umre znajući da nema istinskog božanstva osim Allaha ﷻ, ući će u Džennet.',
+        source: 'Sahih Muslim, br. 26'
+      },
+      {
+        cat: 'sunnet',
+        tag: 'Sunnet',
+        arabic: '«عَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ»',
+        translation: 'Držite se mog sunneta i sunneta pravednih i upućenih halifa poslije mene.',
+        source: 'Sunen Ebu Davuda i Tirmizija (hasen sahih)'
+      },
+      {
+        cat: 'sunnet',
+        tag: 'Metodologija Selefa',
+        arabic: '«السُّنَّةُ عِنْدَنَا آثَارُ رَسُولِ اللَّهِ ﷺ»',
+        translation: 'Sunnet je kod nas ono što se prenosi od Allahovog Poslanika ﷺ i prvih generacija.',
+        source: 'Imam Ahmed ibn Hanbel رحمه الله'
+      }
+    ];
+
+    const books = [
+      {
+        title: 'Kitabus-Sunne (كِتَابُ السُّنَّةِ)',
+        author: 'Abdullah ibn Ahmed ibn Hanbel رحمه الله (213–290. h.g.)',
+        cover: 'knjige/1-abdullah-ibn-ahmed.jpg',
+        desc: 'Rođen 213. h.g. u Bagdadu, umro 290. h.g. Jedno od najstarijih i najvažnijih djela iz akide i sunneta sa predajama selefa i pobijanjem novotarija.'
+      },
+      {
+        title: 'Kitabus-Sunne (كِتَابُ السُّنَّةِ)',
+        author: 'Harb ibn Ismail el-Kirmani رحمه الله (oko 190–280. h.g.)',
+        cover: 'knjige/2-harb-el-kirmani.jpg',
+        desc: 'Učenik imama Ahmeda i Ishaka ibn Rahuvejha; prenosi predaje i stavove velikih imama o akidi, sunnetu i suprotstavljanju zabludama.'
+      },
+      {
+        title: 'Es-Sunne (السُّنَّةُ)',
+        author: 'Ebu Bekr el-Hallal رحمه الله (oko 234–311. h.g.)',
+        cover: 'knjige/3-el-hallal.jpg',
+        desc: 'Rođen i preselio u Bagdadu; sistematski bilježi predaje i stavove imama Ahmeda i selefu-saliha o temeljima vjere i sunneta.'
+      },
+      {
+        title: 'El-Ibana es-Sugra (الْإِبَانَةُ الصُّغْرَى)',
+        author: 'Ibn Batta el-Ukberi رحمه الله (304–387. h.g.)',
+        cover: 'knjige/4-ibn-batta-sugra.jpg',
+        desc: 'Rođen 304. h.g. u Ukberi, umro 387. h.g. Kraći prikaz pravovjerja ehli-sunneta vel-džemaata i upozorenja na novotarije.'
+      },
+      {
+        title: 'El-Ibana el-Kubra (الْإِبَانَةُ الْكُبْرَى)',
+        author: 'Ibn Batta el-Ukberi رحمه الله (304–387. h.g.)',
+        cover: 'knjige/5-ibn-batta-kubra.jpg',
+        desc: 'Opširna zbirka predaja ashaba, tabi’ina i učenjaka o imanu, kaderu, sunnetu i čuvanju od zabludjelih pravaca.'
+      },
+      {
+        title: 'Šerh usul i’tikad ehlis-sunneti vel-džema’ah',
+        author: 'El-Lalika’i رحمه الله (u. 418. h.g.)',
+        cover: 'knjige/6-el-lalikai.jpg',
+        desc: 'Preselio 418. h.g. Temeljno djelo o osnovama akide ehli-sunneta zasnovano na Kur’anu, sunnetu i predajama selefa.'
+      },
+      {
+        title: 'Eš-Šeri’a (الشَّرِيعَةُ)',
+        author: 'Ebu Bekr Muhammed ibn el-Husejn el-Adžurri رحمه الله (u. 360. h.g.)',
+        cover: 'knjige/7-el-adžurri.jpg',
+        desc: 'Preselio 360. h.g. Klasično djelo o imanu, sunnetu, slijeđenju selefa i čuvanju od novotarija i rasprava bez znanja.'
+      },
+      {
+        title: 'Zemmul-kelam ve ehlihi (ذَمُّ الْكَلَامِ وَأَهْلِهِ)',
+        author: 'Ebu Ismail el-Herevi رحمه الله (396–481. h.g.)',
+        cover: 'knjige/8-el-herevi.jpg',
+        desc: 'Rođen 396. h.g., umro 481. h.g. Sabrane predaje selefa o pokuđenosti kelama (spekulativne teologije) i držanju za tekst Objave.'
+      },
+      {
+        title: 'Er-Redd alel-džehmijje (الرَّدُّ عَلَى الْجَهْمِيَّةِ)',
+        author: 'Osman ibn Seid ed-Darimi رحمه الله (oko 200–280. h.g.)',
+        cover: 'knjige/9-ed-darimi-džehmijje.jpg',
+        desc: 'Jedno od najpoznatijih djela u pobijanju džehmija i potvrdi Allahovih svojstava onako kako dolikuje Njegovoj veličini.'
+      },
+      {
+        title: 'En-Nakd alel-Merisi (النَّقْضُ عَلَى الْمَرِيسِيِّ)',
+        author: 'Osman ibn Seid ed-Darimi رحمه الله (oko 200–280. h.g.)',
+        cover: 'knjige/10-ed-darimi-merisi.jpg',
+        desc: 'Detaljan odgovor na zablude Bišra el-Merisija i njegovih sljedbenika uz oslanjanje na dokaze iz Kur’ana, sunneta i predaja selefa.'
+      }
+    ];
+
+    const qaItems = [
+      {
+        q: 'Šta znači „Poziv u tevhid i sunnet“?',
+        a: 'To znači pozivanje ljudi ka čistom obožavanju Allaha ﷻ bez širka, uz slijeđenje Poslanika ﷺ onako kako su ga razumjeli ashabi i selefu-salih.'
+      },
+      {
+        q: 'Zašto se u knjigama selefa navode predaje ashaba i tabi’ina?',
+        a: 'Zato što su oni najbliži vremenu Objave i najbolje su razumjeli značenje Kur’ana i Sunneta bez dodavanja i iskrivljavanja.'
+      }
+    ];
+
+    function filterNarrations(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-espresso-900 text-parchment-50 dark:bg-tawheedGold-500 dark:text-espresso-950 transition cursor-pointer'
+          : 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-parchment-200 dark:bg-espresso-800 hover:bg-tawheedGold-500/20 transition cursor-pointer';
+      });
+      renderNarrations();
+    }
+
+    function renderNarrations() {
+      const term = document.getElementById('search-input').value.trim().toLowerCase();
+      const grid = document.getElementById('narrations-grid');
+      const filtered = narrations.filter(item => {
+        const catMatch = currentCategory === 'all' || item.cat === currentCategory;
+        const textMatch = !term || item.translation.toLowerCase().includes(term) || item.source.toLowerCase().includes(term) || item.arabic.includes(term);
+        return catMatch && textMatch;
+      });
+
+      grid.innerHTML = filtered.map(n => `
+        <article class="bg-parchment-50 dark:bg-espresso-900 p-6 rounded-3xl border border-parchment-300 dark:border-espresso-700/80 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-tawheedGold-500/15 text-tawheedGold-700 dark:text-tawheedGold-400 text-xs font-semibold mb-3">${n.tag}</span>
+            <p class="arabic-text text-xl text-right text-espresso-900 dark:text-parchment-50 mb-3">${n.arabic}</p>
+            <p class="font-serif text-lg text-espresso-900 dark:text-parchment-100 leading-relaxed">„${n.translation}”</p>
+          </div>
+          <div class="pt-3 border-t border-parchment-200 dark:border-espresso-800 flex items-center justify-between gap-2 text-xs text-tawheedGold-700 dark:text-tawheedGold-400">
+            <span>◆ ${n.source}</span>
+            <button onclick="copyText('${n.translation.replace(/'/g, "\\'")} — ${n.source.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-parchment-200/80 dark:bg-espresso-800 text-espresso-900 dark:text-parchment-100 font-semibold cursor-pointer">Kopiraj</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderBooks() {
+      const term = document.getElementById('search-input').value.trim().toLowerCase();
+      const grid = document.getElementById('books-grid');
+      const filtered = books.filter(b => !term || b.title.toLowerCase().includes(term) || b.author.toLowerCase().includes(term) || b.desc.toLowerCase().includes(term));
+
+      grid.innerHTML = filtered.map(b => `
+        <article class="bg-parchment-50 dark:bg-espresso-900 rounded-3xl border border-parchment-300 dark:border-espresso-700/80 overflow-hidden flex flex-col">
+          <div class="h-52 bg-gradient-to-br from-[#3A1014] via-[#24090C] to-[#140507] p-5 flex flex-col items-center justify-center text-center relative border-b border-parchment-300 dark:border-espresso-700">
+            <img
+              src="${b.cover}"
+              alt="${b.title}"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-contain rounded-xl"
+            />
+            <div class="hidden flex-col items-center justify-center">
+              <span class="font-arabic text-2xl font-bold text-tawheedGold-400 leading-snug">${b.title}</span>
+              <span class="text-[11px] text-parchment-200/85 mt-2">${b.author}</span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl font-bold leading-snug">${b.title}</h3>
+              <div class="text-xs font-semibold text-tawheedGold-700 dark:text-tawheedGold-400 mt-1">${b.author}</div>
+              <p class="text-xs text-espresso-700 dark:text-parchment-300/85 mt-2.5 leading-relaxed">${b.desc}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderQA() {
+      const term = document.getElementById('search-input').value.trim().toLowerCase();
+      const list = document.getElementById('qa-list');
+      const filtered = qaItems.filter(item => !term || item.q.toLowerCase().includes(term) || item.a.toLowerCase().includes(term));
+
+      list.innerHTML = filtered.map(item => `
+        <div class="bg-parchment-50 dark:bg-espresso-900 p-5 rounded-2xl border border-parchment-300 dark:border-espresso-700/80">
+          <div class="font-semibold text-sm text-espresso-900 dark:text-parchment-50">${item.q}</div>
+          <p class="text-xs sm:text-sm text-espresso-700 dark:text-parchment-300/85 mt-2 leading-relaxed">${item.a}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast('Kopirano u međuspremnik.'));
+    }
+
+    function handleQuestionSubmit(e) {
+      e.preventDefault();
+      document.getElementById('q-name').value = '';
+      document.getElementById('q-text').value = '';
+      showToast('Pitanje je uspješno poslano.');
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function setLanguage(lang) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('bg-espresso-900', 'text-parchment-50', 'dark:bg-tawheedGold-500', 'dark:text-espresso-950'));
+      const active = document.getElementById('lang-' + lang);
+      if (active) active.classList.add('bg-espresso-900', 'text-parchment-50', 'dark:bg-tawheedGold-500', 'dark:text-espresso-950');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    document.getElementById('search-input').addEventListener('input', () => {
+      renderNarrations();
+      renderBooks();
+      renderQA();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('bs');
+      renderNarrations();
+      renderBooks();
+      renderQA();
+    });
+  </script>
+</body>
+</html>
